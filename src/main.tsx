@@ -5,9 +5,13 @@ import ReactDOM from 'react-dom/client'
 import { routeTree } from './routeTree.gen'
 
 import './index.css'
+import { auth } from './lib/auth'
 
 // Create a new router instance
-const router = createRouter({ routeTree })
+const router = createRouter({
+  routeTree,
+  context: { authentication: undefined! },
+})
 
 // Register the router instance for type safety
 declare module '@tanstack/react-router' {
@@ -16,13 +20,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
+function InnerApp() {
+  const { data, isPending } = auth.useSession()
+
+  if (isPending) {
+    return <div>Loading...</div>
+  }
+
+  return (
+    <RouterProvider
+      router={router}
+      context={{ authentication: data?.session }}
+    />
+  )
+}
+
 // Render the app
 const rootElement = document.getElementById('root')!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
+
   root.render(
     <StrictMode>
-      <RouterProvider router={router} />
+      <InnerApp />
     </StrictMode>,
   )
 }

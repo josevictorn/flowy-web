@@ -1,6 +1,11 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
+import type { Session } from '@/modules/auth/services/types'
 
-export const Route = createRootRoute({
+type RouteContext = {
+  authentication: Session | null
+}
+
+export const Route = createRootRouteWithContext<RouteContext>()({
   component: RootComponent,
 })
 
