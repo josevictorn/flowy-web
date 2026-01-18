@@ -12,29 +12,27 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import {
+  requiredEmail,
+  requiredPasswordMinLength,
+} from '@/utils/validationSchemas'
 import type { SignInControllerChildrenProps } from '../../controllers/sign-in/types'
 
-const signUpForm = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, 'este campo é obrigatório')
-    .and(z.email('email inválido').or(z.literal(''))),
-  password: z
-    .string()
-    .min(6, { message: 'A senha deve ter no mínimo 6 caracteres' }),
+const signInForm = z.object({
+  email: requiredEmail(),
+  password: requiredPasswordMinLength(),
 })
 
-type SignInForm = z.infer<typeof signUpForm>
+type SignInForm = z.infer<typeof signInForm>
 
 export function SignInForm({ requestLogin }: SignInControllerChildrenProps) {
   const {
     register,
-    formState: { isSubmitting },
-    getFieldState,
+    formState: { isSubmitting, errors },
     handleSubmit,
   } = useForm<SignInForm>({
-    resolver: zodResolver(signUpForm),
+    resolver: zodResolver(signInForm),
+    mode: 'onChange',
     defaultValues: {
       email: '',
       password: '',
@@ -58,21 +56,20 @@ export function SignInForm({ requestLogin }: SignInControllerChildrenProps) {
 
         <form className="space-y-4" onSubmit={handleSubmit(requestLogin)}>
           <FieldGroup>
-            <Field data-invalid={getFieldState('email').invalid}>
+            <Field data-invalid={!!errors.email}>
               <FieldLabel htmlFor="email">E-mail</FieldLabel>
               <Input
                 id="email"
                 {...register('email')}
-                aria-invalid={getFieldState('email').invalid}
+                type="email"
+                aria-invalid={!!errors.email}
               />
-              {getFieldState('email').invalid && (
-                <FieldError errors={[getFieldState('email').error]} />
-              )}
+              {errors.email && <FieldError errors={[errors.email]} />}
             </Field>
           </FieldGroup>
 
           <FieldGroup>
-            <Field data-invalid={getFieldState('password').invalid}>
+            <Field data-invalid={!!errors.password}>
               <div className="flex items-center">
                 <FieldLabel htmlFor="password">Senha</FieldLabel>
                 <Link
@@ -86,16 +83,18 @@ export function SignInForm({ requestLogin }: SignInControllerChildrenProps) {
                 id="password"
                 type="password"
                 {...register('password')}
-                aria-invalid={getFieldState('password').invalid}
+                aria-invalid={!!errors.password}
               />
-              {getFieldState('password').invalid && (
-                <FieldError errors={[getFieldState('password').error]} />
-              )}
+              {errors.password && <FieldError errors={[errors.password]} />}
             </Field>
           </FieldGroup>
 
           <Button className="w-full" type="submit" disabled={isSubmitting}>
             Fazer login
+          </Button>
+
+          <Button className="w-full" type="button" variant="outline" asChild>
+            <Link to="/sign-up">Ainda não tem uma conta? Cadastre-se</Link>
           </Button>
         </form>
 

@@ -28,3 +28,9 @@ export interface GetSessionResponse {
   session: Session
   user: User
 }
+
+export interface SignUpBody {
+  email: string
+  name: string
+  password: string
+}
