@@ -34,3 +34,12 @@ export interface SignUpBody {
   name: string
   password: string
 }
+
+export interface ResetPasswordBody {
+  email: string
+}
+
+export interface ChangePasswordBody {
+  token?: string
+  newPassword: string
+}

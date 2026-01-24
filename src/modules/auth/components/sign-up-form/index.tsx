@@ -29,6 +29,7 @@ type SignUpForm = z.infer<typeof signUpForm>
 
 export function SignUpForm({
   requestSignUpEmail,
+  isPending,
 }: SignUpControllerChildrenProps) {
   const {
     register,
@@ -97,11 +98,22 @@ export function SignUpForm({
             </Field>
           </FieldGroup>
 
-          <Button className="w-full" type="submit" disabled={isSubmitting}>
+          <Button
+            className="w-full"
+            type="submit"
+            disabled={isSubmitting || isPending}
+            isLoading={isSubmitting || isPending}
+          >
             Criar conta
           </Button>
 
-          <Button className="w-full" type="button" variant="outline" asChild>
+          <Button
+            className="w-full"
+            type="button"
+            variant="outline"
+            disabled={isSubmitting || isPending}
+            asChild
+          >
             <Link to="/sign-in">Já tem uma conta? Faça login</Link>
           </Button>
         </form>

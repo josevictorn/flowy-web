@@ -25,7 +25,10 @@ const signInForm = z.object({
 
 type SignInForm = z.infer<typeof signInForm>
 
-export function SignInForm({ requestLogin }: SignInControllerChildrenProps) {
+export function SignInForm({
+  requestLogin,
+  isPending,
+}: SignInControllerChildrenProps) {
   const {
     register,
     formState: { isSubmitting, errors },
@@ -73,7 +76,7 @@ export function SignInForm({ requestLogin }: SignInControllerChildrenProps) {
               <div className="flex items-center">
                 <FieldLabel htmlFor="password">Senha</FieldLabel>
                 <Link
-                  to="/sign-in"
+                  to="/reset-password"
                   className="ml-auto text-xs text-primary underline-offset-4 hover:underline"
                 >
                   Esqueceu sua senha?
@@ -89,11 +92,22 @@ export function SignInForm({ requestLogin }: SignInControllerChildrenProps) {
             </Field>
           </FieldGroup>
 
-          <Button className="w-full" type="submit" disabled={isSubmitting}>
+          <Button
+            className="w-full"
+            type="submit"
+            disabled={isSubmitting || isPending}
+            isLoading={isSubmitting || isPending}
+          >
             Fazer login
           </Button>
 
-          <Button className="w-full" type="button" variant="outline" asChild>
+          <Button
+            className="w-full"
+            type="button"
+            variant="outline"
+            disabled={isSubmitting || isPending}
+            asChild
+          >
             <Link to="/sign-up">Ainda não tem uma conta? Cadastre-se</Link>
           </Button>
         </form>
