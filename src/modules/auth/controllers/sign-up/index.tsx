@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { auth } from '@/lib/auth'
+import { helpers } from '@/utils'
 import type { SignUpBody } from '../../services/types'
 import type { SignUpControllerChildrenProps } from './types'
 
@@ -15,11 +16,10 @@ export function SignUpController({ children }: SignUpControllerProps) {
       {
         onError(context) {
           setIsPending(false)
-          if (context.error.message) {
-            alert(context.error.message)
-          } else {
-            alert('Erro ao criar conta. Tente novamente.')
-          }
+          helpers.toastBetterAuthError(
+            context,
+            'Erro ao criar conta. Tente novamente mais tarde.',
+          )
         },
         onSuccess() {
           setIsPending(false)
