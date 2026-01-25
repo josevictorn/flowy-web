@@ -1,7 +1,9 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { auth } from '@/lib/auth'
 import { Route } from '@/routes/_auth/change-password'
+import { helpers } from '@/utils'
 import type { ChangePasswordBody } from '../../services/types'
 import type { ChangePasswordControllerChildrenProps } from './types'
 
@@ -21,7 +23,7 @@ export function ChangePasswordController({
 
     if (!token) {
       setIsPending(false)
-      alert('Token de redefinição de senha inválido.')
+      toast.error('Token de redefinição de senha inválido.')
       return
     }
 
@@ -30,15 +32,14 @@ export function ChangePasswordController({
       {
         onError(context) {
           setIsPending(false)
-          if (context.error.message) {
-            alert(context.error.message)
-          } else {
-            alert('Erro ao alterar a senha. Tente novamente.')
-          }
+          helpers.toastBetterAuthError(
+            context,
+            'Erro ao redefinir a senha. Tente novamente mais tarde.',
+          )
         },
         onSuccess() {
           setIsPending(false)
-          alert('Senha foi alterada com sucesso.')
+          toast.success('Sua senha foi alterada com sucesso.')
           navigate({ to: '/sign-in' })
         },
       },

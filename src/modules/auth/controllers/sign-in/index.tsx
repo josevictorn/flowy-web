@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { auth } from '@/lib/auth'
 import { Route } from '@/routes/_auth/sign-in'
+import { helpers } from '@/utils'
 import type { SignInForm } from '../../services/types'
 import type { SignInControllerChildrenProps } from './types'
 
@@ -18,11 +19,10 @@ export function SignInController({ children }: SignInControllerProps) {
       {
         onError(context) {
           setIsPending(false)
-          if (context.error.message) {
-            alert(context.error.message)
-          } else {
-            alert('Erro ao fazer login. Tente novamente.')
-          }
+          helpers.toastBetterAuthError(
+            context,
+            'Erro ao fazer login. Tente novamente mais tarde.',
+          )
         },
         onSuccess() {
           setIsPending(false)

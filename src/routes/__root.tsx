@@ -1,4 +1,5 @@
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
+import { Toaster } from '@/components/ui/sonner'
 import type { Session } from '@/modules/auth/services/types'
 
 type RouteContext = {
@@ -10,5 +11,10 @@ export const Route = createRootRouteWithContext<RouteContext>()({
 })
 
 function RootComponent() {
-  return <Outlet />
+  return (
+    <>
+      <Outlet />
+      <Toaster richColors />
+    </>
+  )
 }
