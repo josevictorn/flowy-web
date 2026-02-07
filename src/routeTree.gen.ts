@@ -16,7 +16,9 @@ import { Route as AuthSignUpIndexRouteImport } from './routes/_auth/sign-up/inde
 import { Route as AuthSignInIndexRouteImport } from './routes/_auth/sign-in/index'
 import { Route as AuthResetPasswordIndexRouteImport } from './routes/_auth/reset-password/index'
 import { Route as AuthChangePasswordIndexRouteImport } from './routes/_auth/change-password/index'
+import { Route as AppOnboardingIndexRouteImport } from './routes/_app/onboarding/index'
 import { Route as AppDashboardIndexRouteImport } from './routes/_app/dashboard/index'
+import { Route as AppAcceptInvitationInviteIdIndexRouteImport } from './routes/_app/accept-invitation/$inviteId/index'
 
 const AuthLayoutRoute = AuthLayoutRouteImport.update({
   id: '/_auth',
@@ -51,27 +53,42 @@ const AuthChangePasswordIndexRoute = AuthChangePasswordIndexRouteImport.update({
   path: '/change-password/',
   getParentRoute: () => AuthLayoutRoute,
 } as any)
+const AppOnboardingIndexRoute = AppOnboardingIndexRouteImport.update({
+  id: '/onboarding/',
+  path: '/onboarding/',
+  getParentRoute: () => AppLayoutRoute,
+} as any)
 const AppDashboardIndexRoute = AppDashboardIndexRouteImport.update({
   id: '/dashboard/',
   path: '/dashboard/',
   getParentRoute: () => AppLayoutRoute,
 } as any)
+const AppAcceptInvitationInviteIdIndexRoute =
+  AppAcceptInvitationInviteIdIndexRouteImport.update({
+    id: '/accept-invitation/$inviteId/',
+    path: '/accept-invitation/$inviteId/',
+    getParentRoute: () => AppLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof AppDashboardIndexRoute
+  '/onboarding': typeof AppOnboardingIndexRoute
   '/change-password': typeof AuthChangePasswordIndexRoute
   '/reset-password': typeof AuthResetPasswordIndexRoute
   '/sign-in': typeof AuthSignInIndexRoute
   '/sign-up': typeof AuthSignUpIndexRoute
+  '/accept-invitation/$inviteId': typeof AppAcceptInvitationInviteIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof AppDashboardIndexRoute
+  '/onboarding': typeof AppOnboardingIndexRoute
   '/change-password': typeof AuthChangePasswordIndexRoute
   '/reset-password': typeof AuthResetPasswordIndexRoute
   '/sign-in': typeof AuthSignInIndexRoute
   '/sign-up': typeof AuthSignUpIndexRoute
+  '/accept-invitation/$inviteId': typeof AppAcceptInvitationInviteIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,38 +96,46 @@ export interface FileRoutesById {
   '/_app': typeof AppLayoutRouteWithChildren
   '/_auth': typeof AuthLayoutRouteWithChildren
   '/_app/dashboard/': typeof AppDashboardIndexRoute
+  '/_app/onboarding/': typeof AppOnboardingIndexRoute
   '/_auth/change-password/': typeof AuthChangePasswordIndexRoute
   '/_auth/reset-password/': typeof AuthResetPasswordIndexRoute
   '/_auth/sign-in/': typeof AuthSignInIndexRoute
   '/_auth/sign-up/': typeof AuthSignUpIndexRoute
+  '/_app/accept-invitation/$inviteId/': typeof AppAcceptInvitationInviteIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/onboarding'
     | '/change-password'
     | '/reset-password'
     | '/sign-in'
     | '/sign-up'
+    | '/accept-invitation/$inviteId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/dashboard'
+    | '/onboarding'
     | '/change-password'
     | '/reset-password'
     | '/sign-in'
     | '/sign-up'
+    | '/accept-invitation/$inviteId'
   id:
     | '__root__'
     | '/'
     | '/_app'
     | '/_auth'
     | '/_app/dashboard/'
+    | '/_app/onboarding/'
     | '/_auth/change-password/'
     | '/_auth/reset-password/'
     | '/_auth/sign-in/'
     | '/_auth/sign-up/'
+    | '/_app/accept-invitation/$inviteId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -170,6 +195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthChangePasswordIndexRouteImport
       parentRoute: typeof AuthLayoutRoute
     }
+    '/_app/onboarding/': {
+      id: '/_app/onboarding/'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AppOnboardingIndexRouteImport
+      parentRoute: typeof AppLayoutRoute
+    }
     '/_app/dashboard/': {
       id: '/_app/dashboard/'
       path: '/dashboard'
@@ -177,15 +209,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardIndexRouteImport
       parentRoute: typeof AppLayoutRoute
     }
+    '/_app/accept-invitation/$inviteId/': {
+      id: '/_app/accept-invitation/$inviteId/'
+      path: '/accept-invitation/$inviteId'
+      fullPath: '/accept-invitation/$inviteId'
+      preLoaderRoute: typeof AppAcceptInvitationInviteIdIndexRouteImport
+      parentRoute: typeof AppLayoutRoute
+    }
   }
 }
 
 interface AppLayoutRouteChildren {
   AppDashboardIndexRoute: typeof AppDashboardIndexRoute
+  AppOnboardingIndexRoute: typeof AppOnboardingIndexRoute
+  AppAcceptInvitationInviteIdIndexRoute: typeof AppAcceptInvitationInviteIdIndexRoute
 }
 
 const AppLayoutRouteChildren: AppLayoutRouteChildren = {
   AppDashboardIndexRoute: AppDashboardIndexRoute,
+  AppOnboardingIndexRoute: AppOnboardingIndexRoute,
+  AppAcceptInvitationInviteIdIndexRoute: AppAcceptInvitationInviteIdIndexRoute,
 }
 
 const AppLayoutRouteWithChildren = AppLayoutRoute._addFileChildren(
