@@ -10,7 +10,7 @@ import { auth } from './lib/auth'
 // Create a new router instance
 const router = createRouter({
   routeTree,
-  context: { authentication: undefined! },
+  context: { authentication: undefined!, user: undefined! },
 })
 
 // Register the router instance for type safety
@@ -30,7 +30,7 @@ function InnerApp() {
   return (
     <RouterProvider
       router={router}
-      context={{ authentication: data?.session }}
+      context={{ authentication: data?.session, user: data?.user }}
     />
   )
 }
