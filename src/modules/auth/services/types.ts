@@ -10,6 +10,7 @@ export interface Session {
   userId: string
   expiresAt: Date
   token: string
+  activeOrganizationId?: string | null
   ipAddress?: string | null | undefined
   userAgent?: string | null | undefined
 }
