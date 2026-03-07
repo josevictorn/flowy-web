@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { Header } from '@/components/header'
 
 export const Route = createFileRoute('/_app')({
   component: AppLayout,
@@ -36,5 +37,10 @@ export const Route = createFileRoute('/_app')({
 })
 
 function AppLayout() {
-  return <Outlet />
+  return (
+    <div className="h-screen w-screen overflow-hidden">
+      <Header />
+      <Outlet />
+    </div>
+  )
 }

@@ -5,5 +5,9 @@ export const Route = createFileRoute('/_app/dashboard/')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/_app/dashboard/"!</div>
+  return (
+    <div className="flex items-center justify-center w-full h-screen">
+      Hello "/_app/dashboard/"!
+    </div>
+  )
 }
