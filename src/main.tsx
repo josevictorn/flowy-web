@@ -5,7 +5,6 @@ import ReactDOM from 'react-dom/client'
 import { routeTree } from './routeTree.gen'
 
 import './index.css'
-import { ThemeProvider } from './components/header/mode-toggle/theme-provider'
 import { auth } from './lib/auth'
 
 // Create a new router instance
@@ -29,12 +28,10 @@ function InnerApp() {
   }
 
   return (
-    <ThemeProvider defaultTheme="system">
-      <RouterProvider
-        router={router}
-        context={{ authentication: data?.session, user: data?.user }}
-      />
-    </ThemeProvider>
+    <RouterProvider
+      router={router}
+      context={{ authentication: data?.session, user: data?.user }}
+    />
   )
 }
 
